@@ -173,7 +173,7 @@
             </div>
         </section>
 
-        <!-- 2. CREACIÓN DE TÍTERES (Reemplaza "Las huellas de la memoria") -->
+        <!-- 2. CREACIÓN DE TÍTERES -->
         <section id="creacion" class="tab-content max-w-5xl mx-auto">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
                 <div class="flex justify-between items-start mb-6">
@@ -266,20 +266,47 @@
                 <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Cuarta Hora</div>
                 <h2 class="text-3xl font-bold text-slate-800 mb-4">Títeres que Escuchan: Estación de la Memoria</h2>
                 <p class="text-lg text-slate-600 mb-6">
-                    En esta estación pedagógica, los estudiantes se colocan sus títeres en los dedos. Se les indica que <strong>sus títeres prestarán mucha atención a los testimonios</strong>. Escucharemos audios/podcasts sobre la memoria histórica.
+                    En esta estación pedagógica, los estudiantes se colocan sus títeres en los dedos. Se les indica que <strong>sus títeres prestarán mucha atención a los testimonios</strong>. Escucharemos historias y reflexiones sobre la memoria histórica.
                 </p>
 
                 <div class="grid md:grid-cols-2 gap-6 mb-8">
-                    <!-- Audio Player Mock 1 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                    <!-- YouTube Video Integration (Secondary/High School) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow md:col-span-2">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-600 shadow-sm border border-red-200">
+                                    <i class="fa-brands fa-youtube text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-base md:text-lg">Mi niñez fue un fusil AK-47</h4>
+                                    <p class="text-xs md:text-sm text-slate-600 font-medium"><i class="fa-solid fa-building-columns mr-1"></i> Comisión de la Verdad <span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded ml-2 text-xs">Recomendado Secundaria y Media</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Responsive Iframe Container -->
+                        <div class="relative w-full rounded-lg overflow-hidden border border-slate-200 bg-black shadow-inner" style="padding-top: 56.25%;">
+                            <iframe class="absolute top-0 left-0 w-full h-full" 
+                                    src="https://www.youtube.com/embed/yhDUrD2OmM0" 
+                                    title="Mi niñez fue un fusil AK-47" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3 text-center">Testimonio real de reclutamiento infantil. Invita a los títeres a escuchar atentamente esta historia de resiliencia y perdón.</p>
+                    </div>
+
+                    <!-- Audio Player Mock 1 (Primary / Alternative) -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow md:col-span-2">
                         <div class="flex justify-between items-start mb-4">
                             <div class="flex items-center gap-3">
                                 <div class="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center text-purple-600">
                                     <i class="fa-solid fa-microphone-lines text-xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Testimonio 1</h4>
-                                    <p class="text-xs text-slate-500">Recomendado Primaria</p>
+                                    <h4 class="font-bold text-slate-800 text-sm">Testimonio en Audio (Ejemplo)</h4>
+                                    <p class="text-xs text-slate-500">Alternativa en audio - Recomendado Primaria</p>
                                 </div>
                             </div>
                         </div>
@@ -294,40 +321,15 @@
                             <span class="text-xs text-slate-500 font-mono">0:00 / 5:00</span>
                         </div>
                     </div>
-
-                    <!-- Audio Player Mock 2 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-full bg-orange-200 flex items-center justify-center text-orange-600">
-                                    <i class="fa-solid fa-microphone-lines text-xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-800 text-sm">Testimonio 2</h4>
-                                    <p class="text-xs text-slate-500">Recomendado Secundaria</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Mock Player -->
-                        <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-slate-200">
-                            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-orange-100 flex items-center justify-center text-slate-600 hover:text-orange-600 transition-colors">
-                                <i class="fa-solid fa-play"></i>
-                            </button>
-                            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                                <div class="w-0 h-full bg-orange-500"></div>
-                            </div>
-                            <span class="text-xs text-slate-500 font-mono">0:00 / 5:00</span>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="bg-blue-50 p-5 rounded-xl border border-blue-100 flex items-start gap-4">
                     <i class="fa-solid fa-person-chalkboard text-2xl text-blue-500 mt-1"></i>
                     <div>
-                        <h4 class="font-bold text-blue-900 mb-1">Dinámica posterior al audio</h4>
+                        <h4 class="font-bold text-blue-900 mb-1">Dinámica posterior al testimonio</h4>
                         <p class="text-sm text-blue-800">
                             Pide a los estudiantes que "hablen a través de su títere". <br>
-                            <em>"Títere [Nombre], ¿cómo te sentiste al escuchar esa historia?"</em> <br>
+                            <em>"Títere [Nombre], ¿cómo te sentiste al escuchar esta historia?"</em> o <em>"¿Qué mensaje le darías al protagonista del video?"</em><br>
                             Esto facilita que el niño o joven exteriorice sus sentimientos de empatía sin sentirse evaluado o expuesto.
                         </p>
                     </div>
@@ -344,7 +346,7 @@
             </div>
         </section>
 
-        <!-- 4. EL TEATRINO DE LA PAZ (Reemplaza "El Lápiz de la Memoria") -->
+        <!-- 4. EL TEATRINO DE LA PAZ -->
         <section id="teatrino" class="tab-content max-w-5xl mx-auto">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
                 <div class="inline-block px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Quinta Hora</div>
