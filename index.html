@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secuencia Didáctica: Títeres de la Memoria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4; /* Soft green background */
+            background-image: radial-gradient(#dcfce7 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .hand-drawn {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .puppet-card {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .puppet-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        .teatrino {
+            background: linear-gradient(to bottom, #7f1d1d 0%, #991b1b 20%, #fef2f2 20%, #fef2f2 100%);
+            border: 12px solid #451a03;
+            border-bottom: 24px solid #451a03;
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.5), 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cortina-izq, .cortina-der {
+            position: absolute;
+            top: 0;
+            width: 25%;
+            height: 100%;
+            background: #991b1b;
+            box-shadow: inset -5px 0 15px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+        .cortina-izq { left: 0; border-radius: 0 0 40% 0; }
+        .cortina-der { right: 0; border-radius: 0 0 0 40%; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-20 md:w-64 bg-white shadow-xl flex flex-col justify-between z-20 transition-all duration-300 flex-shrink-0">
+        <div>
+            <div class="p-4 md:p-6 text-center border-b border-green-100 bg-green-50">
+                <i class="fa-solid fa-hands-holding-child text-3xl text-green-600 mb-2"></i>
+                <h1 class="hidden md:block font-bold text-lg text-green-800 leading-tight">I.E. Los Quindos</h1>
+                <p class="hidden md:block text-xs text-green-600 font-semibold mt-1">Día de la Memoria</p>
+            </div>
+            <ul class="flex flex-col mt-4 space-y-2 p-2">
+                <li>
+                    <button onclick="switchTab('intro')" id="tab-intro" class="w-full flex items-center p-3 rounded-lg text-left transition-colors bg-green-100 text-green-800">
+                        <i class="fa-solid fa-circle-info w-8 text-center text-lg"></i>
+                        <span class="hidden md:inline font-semibold">1. Contexto</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('creacion')" id="tab-creacion" class="w-full flex items-center p-3 rounded-lg text-left transition-colors hover:bg-green-50 text-slate-600 hover:text-green-700">
+                        <i class="fa-solid fa-palette w-8 text-center text-lg"></i>
+                        <span class="hidden md:inline font-semibold">2. Taller de Títeres</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('escucha')" id="tab-escucha" class="w-full flex items-center p-3 rounded-lg text-left transition-colors hover:bg-green-50 text-slate-600 hover:text-green-700">
+                        <i class="fa-solid fa-ear-listen w-8 text-center text-lg"></i>
+                        <span class="hidden md:inline font-semibold">3. Títeres que Escuchan</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('teatrino')" id="tab-teatrino" class="w-full flex items-center p-3 rounded-lg text-left transition-colors hover:bg-green-50 text-slate-600 hover:text-green-700">
+                        <i class="fa-solid fa-masks-theater w-8 text-center text-lg"></i>
+                        <span class="hidden md:inline font-semibold">4. Teatrino de la Paz</span>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('cierre')" id="tab-cierre" class="w-full flex items-center p-3 rounded-lg text-left transition-colors hover:bg-green-50 text-slate-600 hover:text-green-700">
+                        <i class="fa-solid fa-heart w-8 text-center text-lg"></i>
+                        <span class="hidden md:inline font-semibold">5. Compromiso Final</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="p-4 text-center border-t border-slate-100">
+            <p class="hidden md:block text-xs text-slate-400">Secuencia Adaptada<br>Abril 28, 2026</p>
+            <i class="md:hidden fa-solid fa-calendar-day text-slate-400"></i>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 relative">
+        
+        <!-- Notification Toast -->
+        <div id="toast" class="fixed top-5 right-5 bg-white border-l-4 border-green-500 shadow-lg rounded p-4 flex items-center gap-3 transform translate-x-full transition-transform duration-300 z-50">
+            <i class="fa-solid fa-circle-check text-green-500 text-xl"></i>
+            <div>
+                <h4 class="font-bold text-slate-800 text-sm" id="toast-title">Notificación</h4>
+                <p class="text-xs text-slate-600" id="toast-msg">Mensaje de prueba</p>
+            </div>
+        </div>
+
+        <!-- 1. INTRODUCCIÓN -->
+        <section id="intro" class="tab-content active max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-green-100 p-6 md:p-10 mb-8">
+                <div class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Primera Hora</div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">¿Por qué recordamos con Títeres?</h2>
+                <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                    Bienvenidos a la jornada por la <strong>Memoria y Solidaridad con las Víctimas</strong>. 
+                    Hoy utilizaremos <span class="bg-yellow-100 px-1 rounded">Títeres de Dedos</span> como nuestros voceros. 
+                    A través de ellos, comprenderemos, sentiremos y actuaremos frente al dolor de las víctimas, construyendo entre todos el <strong>Teatrino de la Memoria y la Paz</strong>.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-blue-500"></i> Preguntas Orientadoras
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-blue-300 mt-1"></i> <span>¿Por qué recordamos a las víctimas?</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-blue-300 mt-1"></i> <span>¿Qué significa solidarizarnos con quienes han sufrido la violencia?</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-blue-300 mt-1"></i> <span>¿Qué puede hacer la escuela para construir paz?</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+                        <h3 class="font-bold text-green-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-yellow-500"></i> Tip Pedagógico
+                        </h3>
+                        <p class="text-sm text-green-700 leading-relaxed">
+                            <strong>El distanciamiento seguro:</strong> Usar títeres permite a los estudiantes proyectar sus emociones y reflexiones sobre un tema sensible sin sentirse directamente expuestos. El títere se convierte en un puente de empatía.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-right">
+                <button onclick="switchTab('creacion')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Siguiente: Taller de Títeres <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. CREACIÓN DE TÍTERES (Reemplaza "Las huellas de la memoria") -->
+        <section id="creacion" class="tab-content max-w-5xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Tercera Hora</div>
+                        <h2 class="text-3xl font-bold text-slate-800 mb-2">Taller: El Títere de mi Compromiso</h2>
+                        <p class="text-slate-600">Reemplaza la actividad "Las huellas de la memoria". Cada estudiante crea un títere de dedo que llevará una palabra o compromiso de paz.</p>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-5 gap-8">
+                    <!-- Formulario de Creación Digital -->
+                    <div class="lg:col-span-2 bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b pb-2">Diseña tu Títere Digital</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Nombre del Títere</label>
+                                <input type="text" id="p-name" placeholder="Ej. Esperanza, Valiente..." class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-green-400 focus:outline-none">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Color del Títere</label>
+                                <div class="flex gap-2">
+                                    <button class="color-btn w-8 h-8 rounded-full bg-red-400 border-2 border-transparent hover:scale-110 transition focus:border-slate-800" onclick="selectColor('#f87171')"></button>
+                                    <button class="color-btn w-8 h-8 rounded-full bg-blue-400 border-2 border-slate-800 hover:scale-110 transition focus:border-slate-800" onclick="selectColor('#60a5fa')"></button>
+                                    <button class="color-btn w-8 h-8 rounded-full bg-green-400 border-2 border-transparent hover:scale-110 transition focus:border-slate-800" onclick="selectColor('#4ade80')"></button>
+                                    <button class="color-btn w-8 h-8 rounded-full bg-yellow-400 border-2 border-transparent hover:scale-110 transition focus:border-slate-800" onclick="selectColor('#facc15')"></button>
+                                    <button class="color-btn w-8 h-8 rounded-full bg-purple-400 border-2 border-transparent hover:scale-110 transition focus:border-slate-800" onclick="selectColor('#c084fc')"></button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Expresión</label>
+                                <select id="p-emotion" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-green-400 focus:outline-none" onchange="updatePreview()">
+                                    <option value="smile">Amable (Empatía)</option>
+                                    <option value="serious">Atento (Escucha)</option>
+                                    <option value="love">Cariñoso (Solidaridad)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Palabra de Paz / Compromiso</label>
+                                <input type="text" id="p-word" placeholder="Ej. Respeto, No repetición..." maxlength="15" class="w-full p-2 border border-slate-300 rounded focus:ring-2 focus:ring-green-400 focus:outline-none" onkeyup="updatePreview()">
+                            </div>
+
+                            <button onclick="savePuppet()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow transition-colors">
+                                <i class="fa-solid fa-plus mr-2"></i> Agregar a la Colección
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa -->
+                    <div class="lg:col-span-3 flex flex-col items-center justify-center bg-white border border-dashed border-slate-300 rounded-xl p-6 relative">
+                        <h3 class="absolute top-4 left-6 font-bold text-slate-400 text-sm">Vista Previa</h3>
+                        <div id="puppet-preview" class="w-48 h-64 relative transform transition-transform hover:scale-105">
+                            <!-- SVG will be generated here -->
+                        </div>
+                        <p class="hand-drawn text-2xl mt-4 text-slate-700" id="preview-name">Esperanza</p>
+                    </div>
+                </div>
+
+                <!-- Títeres Guardados -->
+                <div class="mt-10">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
+                        <span><i class="fa-solid fa-users text-green-600 mr-2"></i> Títeres del Grupo</span>
+                        <span class="text-sm bg-slate-200 text-slate-600 px-2 py-1 rounded-full" id="puppet-count">0</span>
+                    </h3>
+                    <div id="puppet-gallery" class="flex overflow-x-auto gap-4 pb-4 px-2">
+                        <!-- Las tarjetas de títeres irán aquí -->
+                        <p class="text-slate-400 italic text-sm w-full text-center py-8">Aún no hay títeres creados. ¡Crea el primero!</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="flex justify-between">
+                <button onclick="switchTab('intro')" class="text-slate-500 hover:text-slate-800 font-bold py-3 px-6 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                </button>
+                <button onclick="switchTab('escucha')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Siguiente: Estación de Escucha <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. ESTACIÓN PEDAGÓGICA (Títeres que escuchan) -->
+        <section id="escucha" class="tab-content max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
+                <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Cuarta Hora</div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Títeres que Escuchan: Estación de la Memoria</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    En esta estación pedagógica, los estudiantes se colocan sus títeres en los dedos. Se les indica que <strong>sus títeres prestarán mucha atención a los testimonios</strong>. Escucharemos audios/podcasts sobre la memoria histórica.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Audio Player Mock 1 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-purple-200 flex items-center justify-center text-purple-600">
+                                    <i class="fa-solid fa-microphone-lines text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Testimonio 1</h4>
+                                    <p class="text-xs text-slate-500">Recomendado Primaria</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mock Player -->
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-slate-200">
+                            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-purple-100 flex items-center justify-center text-slate-600 hover:text-purple-600 transition-colors">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="w-0 h-full bg-purple-500"></div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-mono">0:00 / 5:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Audio Player Mock 2 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-orange-200 flex items-center justify-center text-orange-600">
+                                    <i class="fa-solid fa-microphone-lines text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Testimonio 2</h4>
+                                    <p class="text-xs text-slate-500">Recomendado Secundaria</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mock Player -->
+                        <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-slate-200">
+                            <button class="w-8 h-8 rounded-full bg-slate-100 hover:bg-orange-100 flex items-center justify-center text-slate-600 hover:text-orange-600 transition-colors">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="w-0 h-full bg-orange-500"></div>
+                            </div>
+                            <span class="text-xs text-slate-500 font-mono">0:00 / 5:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 p-5 rounded-xl border border-blue-100 flex items-start gap-4">
+                    <i class="fa-solid fa-person-chalkboard text-2xl text-blue-500 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-blue-900 mb-1">Dinámica posterior al audio</h4>
+                        <p class="text-sm text-blue-800">
+                            Pide a los estudiantes que "hablen a través de su títere". <br>
+                            <em>"Títere [Nombre], ¿cómo te sentiste al escuchar esa historia?"</em> <br>
+                            Esto facilita que el niño o joven exteriorice sus sentimientos de empatía sin sentirse evaluado o expuesto.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchTab('creacion')" class="text-slate-500 hover:text-slate-800 font-bold py-3 px-6 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                </button>
+                <button onclick="switchTab('teatrino')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Siguiente: Teatrino <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. EL TEATRINO DE LA PAZ (Reemplaza "El Lápiz de la Memoria") -->
+        <section id="teatrino" class="tab-content max-w-5xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
+                <div class="inline-block px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Quinta Hora</div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Construimos el "Teatrino de la Paz"</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    En lugar del Lápiz de la Memoria, cada grado construirá una parte del <strong>Teatrino Institucional</strong>. 
+                    Al final, todos los títeres creados formarán parte del gran escenario de la Memoria y la Solidaridad.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 text-center text-sm">
+                    <div class="bg-pink-50 p-3 rounded-lg border border-pink-200">
+                        <i class="fa-solid fa-cube text-pink-500 mb-2 text-xl"></i><br>
+                        <strong class="text-pink-800">Preescolar</strong><br>
+                        <span class="text-pink-600">Decora la base del teatrino</span>
+                    </div>
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-200">
+                        <i class="fa-solid fa-masks-theater text-red-500 mb-2 text-xl"></i><br>
+                        <strong class="text-red-800">Primaria</strong><br>
+                        <span class="text-red-600">Elabora el telón (Mensajes)</span>
+                    </div>
+                    <div class="bg-orange-50 p-3 rounded-lg border border-orange-200">
+                        <i class="fa-solid fa-tree text-orange-500 mb-2 text-xl"></i><br>
+                        <strong class="text-orange-800">Secundaria</strong><br>
+                        <span class="text-orange-600">Dibuja la escenografía (Paz)</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                        <i class="fa-solid fa-scroll text-yellow-500 mb-2 text-xl"></i><br>
+                        <strong class="text-yellow-800">Grado Once</strong><br>
+                        <span class="text-yellow-600">Escribe el cartel superior</span>
+                    </div>
+                </div>
+
+                <!-- Teatrino Visual representation -->
+                <div class="mt-10 relative">
+                    <h3 class="text-center font-bold text-2xl hand-drawn text-slate-700 mb-2">Escenario Institucional</h3>
+                    
+                    <div class="teatrino h-80 md:h-96 w-full flex items-end justify-center pb-4 relative">
+                        <!-- Cortinas -->
+                        <div class="cortina-izq flex items-center justify-center">
+                            <span class="text-white/30 font-bold -rotate-90 tracking-widest text-xl">MEMORIA</span>
+                        </div>
+                        <div class="cortina-der flex items-center justify-center">
+                            <span class="text-white/30 font-bold rotate-90 tracking-widest text-xl">PAZ</span>
+                        </div>
+                        
+                        <!-- Letrero Once -->
+                        <div class="absolute top-4 bg-yellow-100 border-2 border-yellow-600 px-6 py-2 rounded shadow-lg z-20 transform -rotate-2">
+                            <span class="hand-drawn font-bold text-yellow-800 text-xl">Nunca Más a la Violencia</span>
+                        </div>
+
+                        <!-- Área de Títeres (Generados dinámicamente) -->
+                        <div id="stage-puppets" class="flex gap-2 md:gap-4 px-10 md:px-24 justify-center items-end h-full z-10 overflow-hidden w-full flex-wrap content-end">
+                            <!-- Aquí aparecen los títeres -->
+                            <p id="empty-stage-msg" class="text-slate-500/50 text-center hand-drawn text-xl mb-10 w-full">El escenario está vacío.<br>Crea títeres en el paso 2.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800 h-6 w-full rounded-b-xl shadow-xl flex justify-between px-8 text-xs text-slate-400 items-center">
+                        <span>IE Los Quindos</span>
+                        <span>Comité de Convivencia</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchTab('escucha')" class="text-slate-500 hover:text-slate-800 font-bold py-3 px-6 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                </button>
+                <button onclick="switchTab('cierre')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Siguiente: Cierre <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. CIERRE Y EVALUACIÓN -->
+        <section id="cierre" class="tab-content max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-10 mb-8">
+                <div class="inline-block px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-xs font-bold mb-4 uppercase tracking-wider">Sexta Hora</div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Consolidación y Compromiso</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Se realiza la lectura de las secciones del teatrino y los mensajes de los títeres antes de entregar el registro al comité de convivencia.
+                </p>
+
+                <div class="bg-slate-800 text-white p-8 rounded-xl shadow-inner relative overflow-hidden mb-8">
+                    <!-- Decoración fondo -->
+                    <i class="fa-solid fa-quote-left absolute -top-4 -left-4 text-6xl text-slate-700 opacity-50"></i>
+                    
+                    <h3 class="text-xl font-bold mb-4 relative z-10 text-teal-300">Preguntas de Cierre:</h3>
+                    <ul class="space-y-4 relative z-10 text-slate-200 text-lg hand-drawn tracking-wide">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-teal-400 mt-1"></i> ¿Qué aprendimos hoy con nuestros títeres?</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-teal-400 mt-1"></i> ¿Cuál es nuestro compromiso como curso para no repetir la violencia en nuestra escuela?</li>
+                    </ul>
+                </div>
+
+                <!-- Cámara fotográfica (Simulación envío evidencia) -->
+                <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-md mx-auto mb-4 border border-slate-100">
+                        <i class="fa-solid fa-camera text-3xl text-slate-400"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-700 mb-2">Evidencia Fotográfica</h4>
+                    <p class="text-sm text-slate-500 mb-4 max-w-md mx-auto">Toma una o dos fotos del Teatrino armado con todos los títeres de tu curso y envíalo a tu coordinador de sede o al comité de convivencia.</p>
+                    <button onclick="enviarEvidencia()" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded shadow transition-colors">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Simular Envío de Evidencia
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-start">
+                <button onclick="switchTab('teatrino')" class="text-slate-500 hover:text-slate-800 font-bold py-3 px-6 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Anterior
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- ESTADO DE LA APLICACIÓN ---
+        let puppets = [];
+        let currentColor = '#60a5fa'; // Blue default
+
+        // --- NAVEGACIÓN ---
+        function switchTab(tabId) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Quitar estilos activos del menú
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('bg-green-100', 'text-green-800');
+                btn.classList.add('text-slate-600');
+            });
+            
+            // Mostrar tab actual
+            document.getElementById(tabId).classList.add('active');
+            
+            // Estilos menú activo
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('text-slate-600');
+                activeBtn.classList.add('bg-green-100', 'text-green-800');
+            }
+            
+            // Scroll arriba
+            document.querySelector('main').scrollTop = 0;
+
+            // Actualizar Teatrino si se navega allí
+            if(tabId === 'teatrino') {
+                renderStage();
+            }
+        }
+
+        // --- SISTEMA DE TÍTERES ---
+        function selectColor(color) {
+            currentColor = color;
+            
+            // Update button UI
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('border-slate-800');
+                btn.classList.add('border-transparent');
+            });
+            event.target.classList.remove('border-transparent');
+            event.target.classList.add('border-slate-800');
+            
+            updatePreview();
+        }
+
+        function getEmotionSVGPath(emotion) {
+            if (emotion === 'smile') {
+                return `<path d="M35,45 Q50,55 65,45" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="35" cy="35" r="4" fill="#1e293b"/>
+                        <circle cx="65" cy="35" r="4" fill="#1e293b"/>`;
+            } else if (emotion === 'serious') {
+                return `<path d="M40,48 L60,48" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="35" cy="35" r="4" fill="#1e293b"/>
+                        <circle cx="65" cy="35" r="4" fill="#1e293b"/>
+                        <path d="M30,25 Q35,22 40,25" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M70,25 Q65,22 60,25" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>`;
+            } else if (emotion === 'love') {
+                return `<path d="M35,45 Q50,55 65,45" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Left heart eye -->
+                        <path d="M35,38 A3,3 0 0,0 32,35 A3,3 0 0,0 35,32 A3,3 0 0,0 38,35 A3,3 0 0,0 35,38 Z" fill="#ef4444" transform="translate(-2, 0) scale(1.5)" />
+                        <!-- Right heart eye -->
+                        <path d="M65,38 A3,3 0 0,0 62,35 A3,3 0 0,0 65,32 A3,3 0 0,0 68,35 A3,3 0 0,0 65,38 Z" fill="#ef4444" transform="translate(-2, 0) scale(1.5)" />`;
+            }
+            return '';
+        }
+
+        function generatePuppetSVG(color, emotion, word, width = "100%", height = "100%") {
+            const emotionPath = getEmotionSVGPath(emotion);
+            return `
+            <svg viewBox="0 0 100 150" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+                <!-- Drop shadow -->
+                <ellipse cx="50" cy="140" rx="30" ry="10" fill="rgba(0,0,0,0.1)"/>
+                
+                <!-- Body (Finger shape) -->
+                <path d="M25,50 L25,140 Q25,150 50,150 Q75,150 75,140 L75,50 Z" fill="${color}" stroke="#1e293b" stroke-width="2"/>
+                
+                <!-- Head (Circle) -->
+                <circle cx="50" cy="40" r="30" fill="${color}" stroke="#1e293b" stroke-width="2"/>
+                
+                <!-- Face Details -->
+                <g class="face">
+                    ${emotionPath}
+                </g>
+
+                <!-- Clothing / Banner for Word -->
+                <rect x="25" y="80" width="50" height="30" fill="#ffffff" stroke="#1e293b" stroke-width="2" rx="5"/>
+                
+                <!-- Word -->
+                <text x="50" y="98" font-family="'Patrick Hand', cursive" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">
+                    ${word || 'Paz'}
+                </text>
+                
+                <!-- Little arms hugging -->
+                <path d="M25,85 Q15,95 35,95" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M75,85 Q85,95 65,95" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            `;
+        }
+
+        function updatePreview() {
+            const name = document.getElementById('p-name').value || 'Sin Nombre';
+            const emotion = document.getElementById('p-emotion').value;
+            const word = document.getElementById('p-word').value;
+
+            document.getElementById('puppet-preview').innerHTML = generatePuppetSVG(currentColor, emotion, word);
+            document.getElementById('preview-name').innerText = name;
+        }
+
+        function savePuppet() {
+            const nameInput = document.getElementById('p-name');
+            const wordInput = document.getElementById('p-word');
+            
+            const name = nameInput.value.trim();
+            const word = wordInput.value.trim();
+            const emotion = document.getElementById('p-emotion').value;
+
+            if (!name) {
+                showToast("Falta el Nombre", "Por favor, ponle nombre a tu títere.", false);
+                nameInput.focus();
+                return;
+            }
+            if (!word) {
+                showToast("Falta el Compromiso", "Escribe una palabra de paz.", false);
+                wordInput.focus();
+                return;
+            }
+
+            const newPuppet = {
+                id: Date.now(),
+                name: name,
+                color: currentColor,
+                emotion: emotion,
+                word: word
+            };
+
+            puppets.push(newPuppet);
+            renderGallery();
+            
+            // Limpiar formulario básico
+            nameInput.value = '';
+            wordInput.value = '';
+            updatePreview();
+
+            showToast("¡Títere Creado!", `${name} se ha unido al grupo.`, true);
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('puppet-gallery');
+            document.getElementById('puppet-count').innerText = puppets.length;
+
+            if (puppets.length === 0) {
+                gallery.innerHTML = '<p class="text-slate-400 italic text-sm w-full text-center py-8">Aún no hay títeres creados.</p>';
+                return;
+            }
+
+            gallery.innerHTML = '';
+            puppets.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'puppet-card flex-shrink-0 bg-white border border-slate-200 rounded-xl p-4 w-32 flex flex-col items-center shadow-sm';
+                card.innerHTML = `
+                    <div class="w-20 h-24 mb-2">
+                        ${generatePuppetSVG(p.color, p.emotion, p.word)}
+                    </div>
+                    <p class="font-bold text-slate-700 text-sm truncate w-full text-center hand-drawn">${p.name}</p>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        function renderStage() {
+            const stage = document.getElementById('stage-puppets');
+            const emptyMsg = document.getElementById('empty-stage-msg');
+
+            if (puppets.length === 0) {
+                emptyMsg.style.display = 'block';
+                // Eliminar títeres anteriores si los hay
+                Array.from(stage.children).forEach(child => {
+                    if(child.id !== 'empty-stage-msg') child.remove();
+                });
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            // Limpiar y volver a renderizar
+            Array.from(stage.children).forEach(child => {
+                if(child.id !== 'empty-stage-msg') child.remove();
+            });
+
+            puppets.forEach((p, index) => {
+                const actor = document.createElement('div');
+                // Alternar z-index y ligera rotación para dar efecto de amontonamiento natural
+                const rotate = (index % 2 === 0) ? 'rotate-2' : '-rotate-3';
+                const zIndex = 10 + index;
+                const scale = 0.9 + (Math.random() * 0.2); // ligera variación de tamaño
+
+                actor.className = `w-16 h-24 transform ${rotate} transition-transform hover:scale-125 cursor-pointer origin-bottom`;
+                actor.style.zIndex = zIndex;
+                actor.style.transform = `scale(${scale})`;
+                
+                actor.innerHTML = generatePuppetSVG(p.color, p.emotion, p.word);
+                actor.title = `${p.name} dice: ${p.word}`;
+                
+                stage.appendChild(actor);
+            });
+        }
+
+        // --- UTILIDADES ---
+        function showToast(title, msg, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('i');
+            
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+            
+            toast.classList.remove('border-green-500', 'border-red-500');
+            icon.className = isSuccess ? 'fa-solid fa-circle-check text-green-500 text-xl' : 'fa-solid fa-circle-exclamation text-red-500 text-xl';
+            toast.classList.add(isSuccess ? 'border-green-500' : 'border-red-500');
+
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        function enviarEvidencia() {
+            if (puppets.length === 0) {
+                showToast("Escenario Vacío", "No hay títeres en el teatrino para enviar la foto.", false);
+                return;
+            }
+            showToast("¡Enviado!", "La foto del Teatrino de la Paz ha sido enviada al Comité de Convivencia.", true);
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePreview();
+        });
+
+    </script>
+</body>
+</html>
